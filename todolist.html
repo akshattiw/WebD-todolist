@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List using HTML, CSS & JS</title>
+    <style>
+        /* CSS */
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4; /* light grey bg */
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        /* main white box */
+        .todo-container {
+            background-color: white;
+            width: 400px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative; /* Added this to position the watermark inside the box */
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        /* input section */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #taskInput {
+            flex-grow: 1; /* takes up available space */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        #addBtn {
+            padding: 10px 20px;
+            background-color: #28a745; /* green color */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #addBtn:hover {
+            background-color: #218838; /* darker green while hovering */
+        }
+
+        /* The list of tasks */
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* for completed tasks */
+        .completed {
+            text-decoration: line-through; /* cut out */
+            color: #888;
+        }
+
+        /* delete button (X) */
+        .delete-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .delete-btn:hover {
+            background-color: #cc0000;
+        }
+
+        /* watermark */
+        .watermark {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 10px;
+            color: #ccc;
+            pointer-events: none; /* for accidental clicks */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="todo-container">
+        <h2>Simple To-Do List</h2>
+        
+        <!-- Input Section -->
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Add a new task...">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList">
+        </ul>
+
+        <!-- watermark -->
+        <div class="watermark">~AksHat38</div>
+
+    </div>
+
+    <script>
+        // JAVASCRIPT
+
+        const inputField = document.getElementById('taskInput');
+        const addButton = document.getElementById('addBtn');
+        const taskList = document.getElementById('taskList');
+
+        function addTask() {
+
+            const taskText = inputField.value;
+
+            if (taskText === "") {
+                inputField.placeholder = "Please write a task first!";
+                return;
+            } else {
+                inputField.placeholder = "Add a new task...";
+            }
+
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.textContent = taskText;
+
+            span.onclick = function() {
+                span.classList.toggle('completed');
+            };
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = "X";
+            deleteBtn.className = "delete-btn";
+
+            deleteBtn.onclick = function() {
+                taskList.removeChild(li);
+            };
+
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+            inputField.value = "";
+        }
+
+        addButton.addEventListener('click', addTask);
+
+    </script>
+
+</body>
+</html>
